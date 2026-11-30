@@ -30,14 +30,6 @@ class TramiteController extends Controller
             'asunto' => 'required|string|max:255',
             'folios' => 'nullable|integer|min:1',
             'archivo_adjunto' => 'nullable|string|max:255',
-        ], [
-            'codigo_expediente.required' => 'El código de expediente es obligatorio.',
-            'codigo_expediente.unique' => 'Ese código de expediente ya está registrado.',
-            'cliente_id.required' => 'Debes seleccionar un cliente.',
-            'cliente_id.exists' => 'El cliente seleccionado no existe.',
-            'tipo_tramite.required' => 'El tipo de trámite es obligatorio.',
-            'asunto.required' => 'El asunto es obligatorio.',
-            'folios.min' => 'La cantidad de folios debe ser al menos 1.',
         ]);
 
         try {

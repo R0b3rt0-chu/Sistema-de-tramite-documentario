@@ -15,17 +15,6 @@
             </a>
         </div>
 
-        @if ($errors->any())
-            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
-                <p class="font-semibold mb-1">Revisa los siguientes campos:</p>
-                <ul class="list-disc list-inside space-y-0.5">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
             <form method="POST" action="{{ route('tramites.store') }}" class="space-y-4">
                 @csrf

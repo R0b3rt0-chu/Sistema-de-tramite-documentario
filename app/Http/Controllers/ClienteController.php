@@ -27,12 +27,6 @@ class ClienteController extends Controller
             'tipo' => 'required|string|max:100',
             'telefono' => 'nullable|string|max:20',
             'correo' => 'nullable|email|max:255',
-        ], [
-            'dni_ruc.required' => 'El DNI o RUC es obligatorio.',
-            'dni_ruc.unique' => 'Ese DNI o RUC ya está registrado.',
-            'nombre.required' => 'El nombre del solicitante es obligatorio.',
-            'tipo.required' => 'Selecciona el tipo de solicitante.',
-            'correo.email' => 'Ingresa un correo electrónico válido.',
         ]);
 
         try {
