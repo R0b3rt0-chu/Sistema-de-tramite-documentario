@@ -34,6 +34,13 @@
         <span>Documentos</span>
     </a>
 
+    <!-- Usuarios del Sistema -->
+    <a href="{{ route('usuarios') }}"
+        class="flex items-center space-x-3 {{ request()->routeIs('usuarios*') ? 'bg-blue-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-700 hover:text-white' }} px-4 py-3 rounded-lg transition">
+        <i class="fas fa-user-shield w-5 text-center"></i>
+        <span>Usuarios</span>
+    </a>
+
     <!-- Perfil -->
     <a href="{{ route('perfil') }}"
         class="flex items-center space-x-3 {{ request()->routeIs('perfil*') ? 'bg-blue-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-700 hover:text-white' }} px-4 py-3 rounded-lg transition">

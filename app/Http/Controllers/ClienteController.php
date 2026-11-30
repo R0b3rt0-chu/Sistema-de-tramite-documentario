@@ -21,23 +21,16 @@ class ClienteController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+       $data = $request->validate([
             'dni_ruc' => 'required|string|max:20|unique:clientes,dni_ruc',
             'nombre' => 'required|string|max:255',
             'tipo' => 'required|string|max:100',
-            'telefono' => 'nullable|string|max:20',
+            'telefono' => 'required|string|max:20',
             'correo' => 'nullable|email|max:255',
         ]);
 
         try {
-            $cliente = new Cliente();
-            $cliente->dni_ruc = $request->dni_ruc;
-            $cliente->nombre = $request->nombre;
-            $cliente->tipo = $request->tipo;
-            $cliente->telefono = $request->telefono;
-            $cliente->correo = $request->correo;
-            $cliente->save();
-
+            Cliente::create($data);
             return redirect()->route('clientes')->with('correcto', 'Solicitante registrado correctamente.');
         } catch (\Exception $e) {
             Log::error('Error al guardar cliente: ' . $e->getMessage());

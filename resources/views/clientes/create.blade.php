@@ -15,17 +15,6 @@
             </a>
         </div>
 
-        @if ($errors->any())
-            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
-                <p class="font-semibold mb-1">Revisa los siguientes campos:</p>
-                <ul class="list-disc list-inside space-y-0.5">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
             <form method="POST" action="{{ route('clientes.store') }}" class="space-y-4">
                 @csrf
@@ -33,9 +22,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="dni_ruc" class="block text-sm font-medium text-slate-700 mb-1">DNI / RUC</label>
-                        <input type="text" id="dni_ruc" name="dni_ruc" value="{{ old('dni_ruc') }}" required
+                        <input type="text" id="dni_ruc" name="dni_ruc" value="{{ old('dni_ruc') }}" 
                             placeholder="Ej: 71234567"
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('dni_ruc')
+                            <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
@@ -47,22 +39,31 @@
                             <option value="Docente / Personal" {{ old('tipo') == 'Docente / Personal' ? 'selected' : '' }}>Docente / Personal</option>
                             <option value="Público General" {{ old('tipo') == 'Público General' ? 'selected' : '' }}>Público General</option>
                         </select>
+                        @error('tipo')
+                            <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
                 <div>
                     <label for="nombre" class="block text-sm font-medium text-slate-700 mb-1">Nombres y Apellidos / Razón Social</label>
-                    <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" required
+                    <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" 
                         placeholder="Ej: Juan Carlos Pérez López"
                         class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    @error('nombre')
+                        <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="telefono" class="block text-sm font-medium text-slate-700 mb-1">Teléfono / Celular (opcional)</label>
-                        <input type="text" id="telefono" name="telefono" value="{{ old('telefono') }}"
+                        <label for="telefono" class="block text-sm font-medium text-slate-700 mb-1">Teléfono / Celular</label>
+                        <input type="text" id="telefono" name="telefono" value="{{ old('telefono') }}" 
                             placeholder="Ej: 987654321"
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('telefono')
+                            <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
@@ -70,6 +71,9 @@
                         <input type="email" id="correo" name="correo" value="{{ old('correo') }}"
                             placeholder="correo@ejemplo.com"
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('correo')
+                            <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
@@ -87,4 +91,4 @@
             </form>
         </div>
     </div>
-@endsection
+@endsection 

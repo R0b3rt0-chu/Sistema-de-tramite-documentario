@@ -6,7 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cliente extends Model
 {
-    protected $table = 'clientes';
+    protected $fillable = [
+        'dni_ruc',
+        'nombre',
+        'tipo',
+        'telefono',
+        'correo'
+    ];
 
     public function tramites()
     {

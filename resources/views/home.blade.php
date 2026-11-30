@@ -50,6 +50,16 @@
             <p class="text-sm text-slate-500 mt-1">Historial y archivos.</p>
         </a>
 
+         <!-- Tarjeta Usuarios -->
+        <a href="{{ route('usuarios') }}"
+            class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-blue-300 hover:shadow transition block">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i class="fas fa-user-shield text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">Usuarios del Sistema</h3>
+            <p class="text-sm text-slate-500">Administra cuentas, roles y accesos al sistema.</p>
+        </a>
+
         <!-- Tarjeta: Perfil -->
         <a href="{{ route('perfil') }}"
             class="group bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between">

@@ -22,14 +22,17 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="codigo_expediente" class="block text-sm font-medium text-slate-700 mb-1">Código de Expediente</label>
-                        <input type="text" id="codigo_expediente" name="codigo_expediente" value="{{ old('codigo_expediente') }}" required
+                        <input type="text" id="codigo_expediente" name="codigo_expediente" value="{{ old('codigo_expediente') }}"
                             placeholder="EXP-2026-001"
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('codigo_expediente')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
                         <label for="cliente_id" class="block text-sm font-medium text-slate-700 mb-1">Solicitante / Cliente</label>
-                        <select id="cliente_id" name="cliente_id" required
+                        <select id="cliente_id" name="cliente_id" 
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">Seleccione un cliente</option>
                             @foreach ($clientes as $cliente)
@@ -41,29 +44,41 @@
                         @if ($clientes->isEmpty())
                             <p class="text-xs text-amber-600 mt-1">No hay clientes registrados aún. Crea uno en la base de datos o en el módulo de clientes.</p>
                         @endif
+                        @error('cliente_id')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="tipo_tramite" class="block text-sm font-medium text-slate-700 mb-1">Tipo de Trámite</label>
-                        <input type="text" id="tipo_tramite" name="tipo_tramite" value="{{ old('tipo_tramite') }}" required
+                        <input type="text" id="tipo_tramite" name="tipo_tramite" value="{{ old('tipo_tramite') }}" 
                             placeholder="Ej: Solicitud, Constancia, Carta"
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('tipo_tramite')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
                         <label for="folios" class="block text-sm font-medium text-slate-700 mb-1">Folios</label>
-                        <input type="number" id="folios" name="folios" value="{{ old('folios', 1) }}" min="1" required
+                        <input type="number" id="folios" name="folios" value="{{ old('folios', 1) }}" min="1"
                             class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('folios')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
                 <div>
                     <label for="asunto" class="block text-sm font-medium text-slate-700 mb-1">Asunto</label>
-                    <input type="text" id="asunto" name="asunto" value="{{ old('asunto') }}" required
+                    <input type="text" id="asunto" name="asunto" value="{{ old('asunto') }}"
                         placeholder="Motivo o resumen del trámite"
                         class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    @error('asunto')
+                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -71,6 +86,9 @@
                     <input type="text" id="archivo_adjunto" name="archivo_adjunto" value="{{ old('archivo_adjunto') }}"
                         placeholder="Nombre o referencia del archivo"
                         class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    @error('archivo_adjunto')
+                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="pt-2 flex justify-end space-x-3">
