@@ -12,12 +12,12 @@ class UserController extends Controller
     public function index()
     {
         $usuarios = User::with('oficina')->get();
-        return view('usuarios.index', compact('usuarios'));
+        return view('Usuarios.index', compact('usuarios'));
     }
 
     public function create()
     {
-        return view('usuarios.create');
+        return view('Usuarios.create');
     }
 
     public function store(Request $request)
