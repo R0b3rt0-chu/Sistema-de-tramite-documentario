@@ -44,7 +44,7 @@ class UserController extends Controller
     public function edit(User $usuario)
     {
         $oficinas = Oficina::all();
-        return view('usuarios.edit', compact('usuario', 'oficinas'));
+        return view('Usuarios.edit', compact('usuario', 'oficinas'));
     }
 
     public function update(Request $request, User $usuario)
