@@ -79,8 +79,22 @@
                                     {{ $cliente->tramites_count ?? 0 }}
                                 </span>
                             </td>
-                            <td class="py-3 px-4 text-right">
-                                {{-- Tus botones de acciones actuales --}}
+                              <!-- Acciones -->
+                            <td class="py-3 px-4 text-right space-x-2">
+                                <a href="{{ route('clientes.edit', $cliente) }}"
+                                    class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">
+                                    <i class="fas fa-edit mr-1"></i> 
+                                </a>
+
+                                <form action="{{ route('clientes.destroy', $cliente) }}" method="POST" class="inline"
+                                    onsubmit="return confirm('¿Estás seguro de eliminar a {{ $cliente->nombre }}?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                        class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition cursor-pointer">
+                                        <i class="fas fa-trash-alt mr-1"></i> 
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty
