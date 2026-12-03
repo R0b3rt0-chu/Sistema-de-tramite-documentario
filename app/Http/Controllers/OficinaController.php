@@ -12,7 +12,7 @@ class OficinaController extends Controller
     public function index()
     {
         $oficinas = Oficina::with('users')->get();
-        return view('Oficinas.index', compact('oficinas'));
+        return view('oficinas.index', compact('oficinas'));
     }
 
     public function create()
