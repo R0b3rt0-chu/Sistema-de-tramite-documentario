@@ -3,6 +3,17 @@
 @section('subtitulo', 'Oficinas')
 
 @section('contenido')
+@if (session('correcto'))
+    <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm">
+        {{ session('correcto') }}
+    </div>
+@endif
+
+@if (session('error'))
+    <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 text-red-700 border border-red-200 text-sm">
+        {{ session('error') }}
+    </div>
+@endif
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>

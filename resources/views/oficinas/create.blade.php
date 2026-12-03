@@ -69,6 +69,7 @@
                             <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
                         @enderror
                     </div>
+                    
                 </div>
 
                 <div class="pt-2 flex justify-end space-x-3">

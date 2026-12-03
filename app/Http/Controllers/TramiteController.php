@@ -23,7 +23,7 @@ class TramiteController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+       $data = $request->validate([
             'codigo_expediente' => 'required|string|max:100|unique:tramites,codigo_expediente',
             'cliente_id' => 'required|integer|exists:clientes,id',
             'tipo_tramite' => 'required|string|max:150',
@@ -33,16 +33,7 @@ class TramiteController extends Controller
         ]);
 
         try {
-            $tramite = new Tramite();
-            $tramite->codigo_expediente = $request->codigo_expediente;
-            $tramite->cliente_id = $request->cliente_id;
-            $tramite->tipo_tramite = $request->tipo_tramite;
-            $tramite->asunto = $request->asunto;
-            $tramite->folios = $request->folios ?? 1;
-            $tramite->archivo_adjunto = $request->archivo_adjunto;
-            $tramite->estado = 'pendiente';
-            $tramite->save();
-
+            Tramite::create($data);
             return redirect()->route('tramites')->with('correcto', 'Trámite registrado correctamente.');
         } catch (\Exception $e) {
             Log::error('Error al guardar trámite: ' . $e->getMessage());

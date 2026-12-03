@@ -4,7 +4,8 @@
 
 @section('contenido')
     @if (session('error'))
-        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm mb-6 flex items-center space-x-2">
+        <div
+            class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm mb-6 flex items-center space-x-2">
             <i class="fas fa-exclamation-circle"></i>
             <span>{{ session('error') }}</span>
         </div>
@@ -55,7 +56,8 @@
 
                 <div>
                     <label for="rol" class="block text-sm font-medium text-slate-700 mb-1">Rol</label>
-                    <input type="text" name="rol" id="rol" value="{{ old('rol') }}" placeholder="Ej: Administrador, Mesa de Partes"
+                    <input type="text" name="rol" id="rol" value="{{ old('rol') }}"
+                        placeholder="Ej: Administrador, Mesa de Partes"
                         class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600">
                     @error('rol')
                         <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
@@ -72,13 +74,15 @@
                 </div>
 
                 <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-slate-700 mb-1">Confirmar contraseña</label>
+                    <label for="password_confirmation" class="block text-sm font-medium text-slate-700 mb-1">Confirmar
+                        contraseña</label>
                     <input type="password" name="password_confirmation" id="password_confirmation"
                         class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600">
                     @error('password_confirmation')
                         <p class="text-red-600 text-xs mt-1.5">{{ $message }}</p>
                     @enderror
                 </div>
+            
             </div>
 
             <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">

@@ -11,8 +11,8 @@ class OficinaController extends Controller
 {
     public function index()
     {
-        $oficinas = Oficina::withCount('users')->get();
-        return view('oficinas.index', compact('oficinas'));
+        $oficinas = Oficina::with('users')->get();
+        return view('Oficinas.index', compact('oficinas'));
     }
 
     public function create()
@@ -24,16 +24,24 @@ class OficinaController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'siglas' => 'required|string|max:30|unique:oficinas,siglas',
-            'estado' => 'required|string|max:50',
+            'siglas'  => 'required|string|max:20|unique:oficinas,siglas',
+            'nombre'  => 'required|string|max:100',
+            'estado'  => 'required|in:Activo,Inactivo',
+            'user_id' => 'nullable|exists:users,id',
         ]);
 
         try {
-            Oficina::create($data);
+            $oficina = Oficina::create($data);
+
+            if ($request->user_id) {
+                $usuario = User::find($request->user_id);
+                $usuario->oficina_id = $oficina->id;
+                $usuario->save();
+            }
+
             return redirect()->route('oficinas')->with('correcto', 'Oficina registrada correctamente.');
         } catch (\Exception $e) {
-            Log::error('Error al guardar oficina: ' . $e->getMessage());
+            Log::error('Error al crear oficina: ' . $e->getMessage());
             return redirect()->route('oficinas')->with('error', 'No se pudo registrar la oficina.');
         }
     }
@@ -49,33 +57,46 @@ class OficinaController extends Controller
     public function update(Request $request, Oficina $oficina)
     {
         $data = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'siglas' => 'required|string|max:30|unique:oficinas,siglas,' . $oficina->id,
-            'estado' => 'required|string|max:50',
+            'siglas'  => 'required|string|max:20|unique:oficinas,siglas,' . $oficina->id,
+            'nombre'  => 'required|string|max:100',
+            'estado'  => 'required|in:Activo,Inactivo',
+            'user_id' => 'nullable|exists:users,id',
         ]);
 
         try {
             $oficina->update($data);
-            return redirect()->route('oficinas')->with('success', 'Oficina actualizada correctamente.');
+
+            foreach ($oficina->users as $anterior) {
+                $anterior->oficina_id = null;
+                $anterior->save();
+            }
+
+            if ($request->user_id) {
+                $usuario = User::find($request->user_id);
+                $usuario->oficina_id = $oficina->id;
+                $usuario->save();
+            }
+
+            return redirect()->route('oficinas')->with('correcto', 'Oficina actualizada correctamente.');
         } catch (\Exception $e) {
             Log::error('Error al actualizar oficina: ' . $e->getMessage());
-            return back()->withInput()->with('error', 'No se pudo actualizar la oficina.');
+            return redirect()->route('oficinas')->with('error', 'No se pudo actualizar la oficina.');
         }
     }
 
     public function destroy(Oficina $oficina)
     {
         try {
-            if ($oficina->users()->exists()) {
-                return redirect()->route('oficinas')
-                    ->with('error', 'No se puede eliminar la oficina porque tiene usuarios asignados.');
+            if ($oficina->users->count() > 0) {
+                return redirect()->route('oficinas')->with('error', 'No se puede eliminar la oficina porque tiene usuarios asignados.');
             }
 
             $oficina->delete();
-            return redirect()->route('oficinas')->with('success', 'Oficina eliminada correctamente.');
+
+            return redirect()->route('oficinas')->with('correcto', 'Oficina eliminada correctamente.');
         } catch (\Exception $e) {
             Log::error('Error al eliminar oficina: ' . $e->getMessage());
-            return redirect()->route('oficinas')->with('error', 'Ocurrió un error al intentar eliminar la oficina.');
+            return redirect()->route('oficinas')->with('error', 'No se pudo eliminar la oficina.');
         }
     }
 }

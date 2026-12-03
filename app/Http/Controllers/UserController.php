@@ -17,7 +17,8 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('Usuarios.create');
+        $oficinas = Oficina::orderBy('nombre')->get();
+        return view('Usuarios.create', compact('oficinas'));
     }
 
     public function store(Request $request)
@@ -28,9 +29,8 @@ class UserController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'telefono' => 'nullable|string|max:20',
             'rol' => 'required|string|max:100',
+            'oficina_id' => 'nullable|exists:oficinas,id',
         ]);
-
-        $data['oficina_id'] = null;
 
         try {
             User::create($data);
@@ -43,7 +43,7 @@ class UserController extends Controller
 
     public function edit(User $usuario)
     {
-        $oficinas = Oficina::all();
+        $oficinas = Oficina::orderBy('nombre')->get();
         return view('Usuarios.edit', compact('usuario', 'oficinas'));
     }
 
