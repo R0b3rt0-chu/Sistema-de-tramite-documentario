@@ -25,6 +25,11 @@ Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy'])->nam
 
 // Módulo Oficinas
 Route::get('/oficinas', [OficinaController::class, 'index'])->name('oficinas');
+Route::get('/oficinas/crear', [OficinaController::class, 'create'])->name('oficinas.create');
+Route::post('/oficinas', [OficinaController::class, 'store'])->name('oficinas.store');
+Route::get('/oficinas/{oficina}/editar', [OficinaController::class, 'edit'])->name('oficinas.edit');
+Route::put('/oficinas/{oficina}', [OficinaController::class, 'update'])->name('oficinas.update');
+Route::delete('/oficinas/{oficina}', [OficinaController::class, 'destroy'])->name('oficinas.destroy');
 
 // Módulo Trámites
 Route::get('/tramites', [TramiteController::class, 'index'])->name('tramites');
