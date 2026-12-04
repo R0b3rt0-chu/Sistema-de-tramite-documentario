@@ -26,14 +26,30 @@
             </div>
 
             @auth
+                @php
+                    $partesNombre = preg_split('/\s+/', trim(Auth::user()->name));
+                    if (count($partesNombre) >= 2) {
+                        $iniciales = strtoupper(substr($partesNombre[0], 0, 1) . substr($partesNombre[1], 0, 1));
+                    } else {
+                        $iniciales = strtoupper(substr($partesNombre[0], 0, 2));
+                    }
+
+                    if (!empty(Auth::user()->rol)) {
+                        $rolUsuario = ucfirst(Auth::user()->rol);
+                    } elseif (!empty(Auth::user()->cargo)) {
+                        $rolUsuario = ucfirst(Auth::user()->cargo);
+                    } else {
+                        $rolUsuario = 'Usuario';
+                    }
+                @endphp
                 <div class="p-4 border-t border-slate-800 space-y-3">
                     <div class="flex items-center space-x-3">
-                        <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-semibold text-xs">
-                            {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
+                        <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-semibold text-xs shrink-0">
+                            {{ $iniciales }}
                         </div>
                         <div class="min-w-0">
                             <div class="text-sm font-medium truncate">{{ Auth::user()->name }}</div>
-                            <div class="text-xs text-slate-400 truncate">{{ Auth::user()->email }}</div>
+                            <div class="text-xs text-slate-400 truncate">{{ $rolUsuario }}</div>
                         </div>
                     </div>
                     <form action="{{ route('logout') }}" method="POST">
