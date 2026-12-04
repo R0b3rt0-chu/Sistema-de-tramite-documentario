@@ -8,12 +8,30 @@ use Illuminate\Support\Facades\Log;
 
 class ClienteController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $clientes = Cliente::withCount('tramites')->get();
-        return view('clientes.index', compact('clientes'));
-    }
+        // 1. Capturamos lo que el usuario escribió en la cajita del buscador
+        $buscar = $request->buscar;
 
+        // 2. Verificamos si el usuario escribió algo para buscar
+        if ($buscar) {
+            // 3. Si escribió algo, busca en la tabla 'clientes' si coincide con el DNI/RUC O con el nombre
+            // También cuenta cuántos trámites tiene cada cliente con withCount('tramites')
+            $clientes = Cliente::withCount('tramites')
+                ->where('dni_ruc', 'like', '%' . $buscar . '%')
+                ->orWhere('nombre', 'like', '%' . $buscar . '%')
+                ->orderBy('id', 'desc')
+                ->get();
+        } else {
+            // 4. Si el buscador está vacío, trae a todos los clientes ordenados del más reciente al más antiguo
+            $clientes = Cliente::withCount('tramites')
+                ->orderBy('id', 'desc')
+                ->get();
+        }
+
+        // 5. Enviamos la lista de clientes encontrados y el texto buscado hacia la vista
+        return view('clientes.index', compact('clientes', 'buscar'));
+    }
     public function create()
     {
         return view('clientes.create');

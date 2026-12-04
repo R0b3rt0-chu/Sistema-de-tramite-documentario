@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use App\Models\Tramite;
+use App\Models\Movimiento;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -43,6 +45,7 @@ class TramiteController extends Controller
 
     public function store(Request $request)
     {
+        // 1. Validamos los datos que llegan desde el formulario de registro de trámite
         $data = $request->validate([
             'codigo_expediente' => 'required|string|max:100|unique:tramites,codigo_expediente',
             'cliente_id' => 'required|integer|exists:clientes,id',
@@ -53,7 +56,34 @@ class TramiteController extends Controller
         ]);
 
         try {
-            Tramite::create($data);
+            // 2. Guardamos el nuevo trámite y lo almacenamos en la variable $tramite
+            $tramite = Tramite::create($data);
+
+            // 3. Obtenemos la oficina del usuario actual (si tiene oficina_id la usamos; si no, queda en null)
+            $oficinaActualId = Auth::user()->oficina_id ?? null;
+
+            if ($oficinaActualId) {
+                // 4. Creamos el movimiento inicial en la tabla 'movimientos' para que figure en Documentos
+                $movimiento = new Movimiento();
+                $movimiento->tramite_id = $tramite->id;
+                $movimiento->oficina_origen_id = $oficinaActualId;
+                $movimiento->oficina_destino_id = $oficinaActualId;
+                $movimiento->user_id = Auth::id();
+                $movimiento->proveido = 'Registro inicial de expediente en bandeja';
+                $movimiento->estado_movimiento = 'pendiente';
+                $movimiento->save();
+            } else {
+                // Si el usuario aún no tiene oficina_id asignada, igual registramos el movimiento sin oficina
+                $movimiento = new Movimiento();
+                $movimiento->tramite_id = $tramite->id;
+                $movimiento->oficina_origen_id = null;
+                $movimiento->oficina_destino_id = null;
+                $movimiento->user_id = Auth::id();
+                $movimiento->proveido = 'Registro inicial (usuario sin oficina asignada)';
+                $movimiento->estado_movimiento = 'pendiente';
+                $movimiento->save();
+            }
+
             return redirect()->route('tramites')->with('correcto', 'Trámite registrado correctamente.');
         } catch (\Exception $e) {
             Log::error('Error al guardar trámite: ' . $e->getMessage());

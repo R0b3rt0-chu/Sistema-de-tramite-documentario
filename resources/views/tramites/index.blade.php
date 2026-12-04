@@ -30,7 +30,7 @@
                 <p class="text-sm text-slate-500">Trámites solicitados por estudiantes y público en general.</p>
             </div>
             <form action="{{ route('tramites') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
-                <input type="text" name="buscar" value="{{ $buscar ?? '' }}" placeholder="Ej: EXP-2026-001 o N° DNI"
+                <input type="text" name="buscar" value="{{ $buscar ?? '' }}" placeholder="Ej: N° de expediente o DNI..."
                     class="border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 flex-1">
                 <button type="submit"
                     class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2.5 rounded-xl text-sm font-medium transition">

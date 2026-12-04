@@ -38,6 +38,8 @@ Route::post('/tramites', [TramiteController::class, 'store'])->name('tramites.st
 
 // Módulo Documentos
 Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos');
+Route::post('/documentos/{id}/derivar', [DocumentoController::class, 'derivar'])->name('documentos.derivar');
+Route::post('/documentos/{id}/finalizar', [DocumentoController::class, 'finalizar'])->name('documentos.finalizar');
 
 // Usuarios del Sistema
 Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios');

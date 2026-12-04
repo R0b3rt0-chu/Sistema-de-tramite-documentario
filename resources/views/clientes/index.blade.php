@@ -29,13 +29,20 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <form action="#" method="GET" class="flex items-center space-x-2">
-                    <input type="text" name="buscar" placeholder="Buscar por DNI o apellidos..."
+                <form action="{{ route('clientes') }}" method="GET" class="flex items-center space-x-2">
+                    <input type="text" name="buscar" value="{{ $buscar ?? '' }}"
+                        placeholder="Buscar por DNI o apellidos..."
                         class="border border-slate-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-blue-600 w-full sm:w-64">
                     <button type="submit"
                         class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer">
                         <i class="fas fa-search"></i>
                     </button>
+                    @if (!empty($buscar))
+                        <a href="{{ route('clientes') }}"
+                            class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded-xl text-sm font-medium transition">
+                            Limpiar
+                        </a>
+                    @endif
                 </form>
 
                 <a href="{{ route('clientes.create') }}"
@@ -79,11 +86,11 @@
                                     {{ $cliente->tramites_count ?? 0 }}
                                 </span>
                             </td>
-                              <!-- Acciones -->
+                            <!-- Acciones -->
                             <td class="py-3 px-4 text-right space-x-2">
                                 <a href="{{ route('clientes.edit', $cliente) }}"
                                     class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">
-                                    <i class="fas fa-edit mr-1"></i> 
+                                    <i class="fas fa-edit mr-1"></i>
                                 </a>
 
                                 <form action="{{ route('clientes.destroy', $cliente) }}" method="POST" class="inline"
@@ -92,7 +99,7 @@
                                     @method('DELETE')
                                     <button type="submit"
                                         class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition cursor-pointer">
-                                        <i class="fas fa-trash-alt mr-1"></i> 
+                                        <i class="fas fa-trash-alt mr-1"></i>
                                     </button>
                                 </form>
                             </td>
