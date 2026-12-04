@@ -1,85 +1,97 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SITDOC - CETPRO Chachapoyas</title>
+    <title>SITDOC - CETPRO Chachapoyas | @yield('subtitulo', 'Sistema')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+<body class="bg-slate-100 text-slate-800 antialiased" x-data="{ open: false }">
 
-<body class="bg-slate-100 font-sans antialiased text-slate-800">
+    <div class="min-h-screen flex flex-col md:flex-row">
 
-    <div class="flex min-h-screen">
-
-        <!-- Menú Lateral -->
-        <div class="w-72 bg-slate-900 text-slate-300 flex flex-col justify-between p-4 shadow-xl">
-            <div>
-                <!-- Logo -->
-                <div class="flex items-center space-x-3 px-2 py-4 mb-2 border-b border-slate-800">
-                    <div class="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center">
-                        <img src="{{ asset('images/logo.jpg') }}" alt="Logo" class="w-10 h-10 rounded">
-                    </div>
+        {{-- 1. MENÚ PARA LAPTOP --}}
+        <aside class="hidden md:flex md:w-64 md:flex-col md:shrink-0 bg-slate-900 text-white justify-between">
+            <div class="p-5">
+                <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-800">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="Logo" class="w-10 h-10 object-contain rounded-full bg-white p-1">
                     <div>
-                        <span class="font-bold text-lg text-white block leading-tight">SITDOC</span>
-                        <span class="text-xs text-slate-400">Trámite Documentario</span>
+                        <div class="font-bold text-base leading-tight">SITDOC</div>
+                        <div class="text-xs text-slate-400">Trámite Documentario</div>
                     </div>
                 </div>
 
-                <!-- Menú -->
                 @include('layouts.partials.menu')
             </div>
 
-            <!-- Usuario -->
-            @php
-                $partes = explode(' ', Auth::user()->name);
-                $iniciales = strtoupper(substr($partes[0], 0, 1) . substr($partes[1] ?? '', 0, 1));
-            @endphp
-
-            <div class="pt-4 border-t border-slate-800">
-                <div class="flex items-center space-x-3 px-2 mb-3">
-                    <div
-                        class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
-                        {{ $iniciales }}
+            @auth
+                <div class="p-4 border-t border-slate-800 space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-semibold text-xs">
+                            {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium truncate">{{ Auth::user()->name }}</div>
+                            <div class="text-xs text-slate-400 truncate">{{ Auth::user()->email }}</div>
+                        </div>
                     </div>
-                    <div class="overflow-hidden">
-                        <p class="text-sm font-semibold text-white truncate">{{ Auth::user()->name }}</p>
-                        <p class="text-xs text-slate-400 truncate">{{ Auth::user()->rol }}</p>
-                    </div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="w-full flex items-center space-x-2 text-red-400 hover:bg-slate-800 px-3 py-2 rounded-lg text-sm transition cursor-pointer">
+                            <i class="fas fa-sign-out-alt w-4 text-center"></i>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    </form>
                 </div>
+            @endauth
+        </aside>
 
-                <!-- Cerrar sesión -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit"
-                        class="w-full flex items-center space-x-3 text-red-400 hover:bg-red-500/10 hover:text-red-300 px-3 py-2 rounded-lg text-sm font-medium transition cursor-pointer">
-                        <i class="fas fa-sign-out-alt w-5 text-center"></i>
-                        <span>Cerrar sesión</span>
-                    </button>
-                </form>
-            </div>
-        </div>
+        {{-- =========================================================
+             2. CONTENEDOR DERECHO (Barra superior + Contenido)
+             ========================================================= --}}
+        <div class="flex-1 min-w-0 flex flex-col">
 
-        <!-- Contenido Principal -->
-        <div class="flex-1 flex flex-col">
+            {{-- Barra superior --}}
+            <header class="bg-white border-b border-slate-200 px-4 md:px-6 py-4 flex items-center justify-between">
+                <h1 class="text-base md:text-xl font-bold text-slate-800 truncate">
+                    SITDOC - CETPRO Chachapoyas <span class="text-slate-400 font-normal">| @yield('subtitulo')</span>
+                </h1>
 
-            <!-- Encabezado superior -->
-            <header class="bg-white h-16 shadow-sm flex items-center px-8 border-b border-slate-200">
-                <div class="text-lg font-bold text-slate-700">
-                    SITDOC - CETPRO Chachapoyas | <span
-                        class="font-bold text-slate-500 text-base">@yield('subtitulo', 'Inicio')</span>
-                </div>
+                {{-- Botón SOLO visible en celular (se oculta en laptop con md:hidden) --}}
+                <button type="button"
+                        @click="open = !open"
+                        class="md:hidden inline-flex items-center space-x-2 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                    <i class="fas" :class="open ? 'fa-times' : 'fa-bars'"></i>
+                    <span>Menú</span>
+                </button>
             </header>
 
-            <!-- Contenido dinámico -->
-            <main class="flex-1 p-8">
+            {{-- Menú desplegable SOLO para celular con Alpine (md:hidden) --}}
+            <div x-show="open"
+                 x-transition
+                 style="display: none;"
+                 class="md:hidden bg-slate-900 text-white px-4 py-4 border-b border-slate-800 space-y-4">
+                @include('layouts.partials.menu')
+
+                @auth
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-300">{{ Auth::user()->name }}</span>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="text-xs text-red-400 hover:underline">Cerrar sesión</button>
+                        </form>
+                    </div>
+                @endauth
+            </div>
+
+            {{-- Contenido principal --}}
+            <main class="flex-1 p-4 md:p-6 min-w-0">
                 @yield('contenido')
             </main>
-
         </div>
+
     </div>
 
 </body>
-
 </html>
