@@ -19,21 +19,6 @@
         </div>
     @endif
 
-    <!-- Bloque Superior: Consulta Rápida de Trámite -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
-        <h3 class="text-lg font-bold text-slate-800 mb-1">Consultar estado de trámite</h3>
-        <p class="text-sm text-slate-500 mb-4">Ingresa el número de expediente o DNI del solicitante para rastrear su
-            ubicación.</p>
-
-        <form action="#" method="GET" class="flex flex-col sm:flex-row gap-3">
-            <input type="text" placeholder="Ej: EXP-2026-001 o N° DNI"
-                class="border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 flex-1">
-            <button type="submit"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl text-sm font-medium transition">
-                <i class="fas fa-search mr-2"></i> Consultar Trámite
-            </button>
-        </form>
-    </div>
 
     <!-- Bloque Inferior: Expedientes Ingresados -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
@@ -44,10 +29,24 @@
                 </h2>
                 <p class="text-sm text-slate-500">Trámites solicitados por estudiantes y público en general.</p>
             </div>
-            <a href="{{ route('tramites.create') }}"
-                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition shadow-sm">
-                <i class="fas fa-file-medical mr-1"></i> Registrar Trámite
-            </a>
+            <form action="{{ route('tramites') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
+                <input type="text" name="buscar" value="{{ $buscar ?? '' }}" placeholder="Ej: EXP-2026-001 o N° DNI"
+                    class="border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 flex-1">
+                <button type="submit"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2.5 rounded-xl text-sm font-medium transition">
+                    <i class="fas fa-search mr-2"></i>Consultar Trámite
+                </button>
+                @if (!empty($buscar))
+                    <a href="{{ route('tramites') }}"
+                        class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2.5 rounded-xl text-sm font-medium transition flex items-center">
+                        Limpiar
+                    </a>
+                @endif
+                <a href="{{ route('tramites.create') }}"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition shadow-sm">
+                    <i class="fas fa-file-medical mr-1"></i> Registrar Trámite
+                </a>
+            </form>
         </div>
 
         <div class="overflow-x-auto">
@@ -55,6 +54,7 @@
                 <thead>
                     <tr class="border-b border-slate-200 text-slate-600 text-sm bg-slate-50">
                         <th class="py-3 px-4 font-semibold">N° Expediente</th>
+                        <th class="py-3 px-4 font-semibold">Solicitante</th>
                         <th class="py-3 px-4 font-semibold">Fecha</th>
                         <th class="py-3 px-4 font-semibold">Tipo / Asunto</th>
                         <th class="py-3 px-4 font-semibold">Folios</th>
@@ -65,6 +65,8 @@
                     @forelse ($tramites as $tramite)
                         <tr class="hover:bg-slate-50">
                             <td class="py-3 px-4 font-semibold text-slate-800">{{ $tramite->codigo_expediente }}</td>
+                            <td class="py-3 px-4">{{ $tramite->cliente->nombre ?? ($tramite->cliente->nombres ?? '-') }}
+                            </td>
                             <td class="py-3 px-4">{{ $tramite->created_at ? $tramite->created_at->format('d/m/Y') : '-' }}
                             </td>
                             <td class="py-3 px-4">
